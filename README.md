@@ -1,4 +1,5 @@
-# ⚛️ Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates
+<h1 align="center">⚛️ Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates</h1>
+
 
 [!IMPORTANT]
 Core Research Takeaway: Extending the future research directions proposed by Bucher et al. (2026) (arXiv:2604.02083), this work replaces standard Boltzmann-weighted expectation updates in Iterative Warm-Start XY-QAOA with CVaR (\(\alpha=0.2\)) and Rank-Based elite selection rules. Across 12-qubit constrained Max-3-Cut benchmarks, our proposed methods achieve up to a 3.8× improvement in mean best energy (-0.0496 → -0.1878) while completely eliminating sensitivity to the inverse-temperature (\(\beta _{T}\)) hyperparameter.
