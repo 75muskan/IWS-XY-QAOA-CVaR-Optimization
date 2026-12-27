@@ -1,60 +1,66 @@
-# Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates
+⚛️ Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates
 
-## 📌 Overview
 
-This repository contains the official simulation code and experimental benchmarks for our research paper:
-**"Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates"** by Muskan Verma (Indore Institute of Science and Technology, India).
 
-Building directly upon the future research directions proposed by Bucher et al. (2026) (`arXiv:2604.02083v2`), this project replaces the standard Boltzmann-weighted probability update rule in Iterative Warm-Start XY-QAOA (IWS-QAOA) with two deterministic, hyperparameter-free selection strategies:
 
-1. **Conditional Value-at-Risk (CVaR) Filtering ($\alpha = 0.2$):** Retains only the top 20% lowest-energy measurement bitstrings to update the warm-start state distribution.
-2. **Rank-Based Probability Weighting:** Assigns inverse-rank weights ($w_r = \frac{1}{r+1}$) to sorted samples, eliminating sensitivity to the inverse temperature hyperparameter ($\beta_T$).
+[!IMPORTANT]
+Core Research Takeaway: Extending the future research directions proposed by Bucher et al. (2026) (arXiv:2604.02083), this work replaces standard Boltzmann-weighted expectation updates in Iterative Warm-Start XY-QAOA with CVaR (\(\alpha=0.2\)) and Rank-Based elite selection rules. Across 12-qubit constrained Max-3-Cut benchmarks, our proposed methods achieve up to a 3.8× improvement in mean best energy (-0.0496 → -0.1878) while completely eliminating sensitivity to the inverse-temperature (\(\beta _{T}\)) hyperparameter.
 
-## 📊 Key Results (12-Qubit Constrained Max-3-Cut)
+📊 Benchmark Results & Visual Comparison
 
-We benchmarked all three update rules across 5 independent random seeds over 15 IWS iterations ($M = 100$ shots per iteration):
+All update strategies were evaluated on 12-qubit constrained Max-3-Cut instances (\(N=4\) nodes, \(k=3\) partitions) across 5 independent random seeds over 15 IWS rounds (\(M=100\) shots/iteration):
 
-| Update Method | Mean Best Energy (Lower = Better) | Best Energy Found | Improvement over Baseline |
-| :--- | :---: | :---: | :---: |
-| Boltzmann Baseline (Bucher et al., 2026) | -0.0496 | -0.2338 | — |
-| CVaR ($\alpha=0.2$, Proposed) | -0.1197 | -0.2338 | 2.4x |
-| Rank-Based (Proposed) | -0.1878 | -0.2338 | 3.8x |
+Update Strategy	Hyperparameter Tuning	Mean Best Energy \(\downarrow \)	Global Min Energy \(\downarrow \)	Relative Stability Gain
+🔵 Boltzmann Baseline (Bucher et al., 2026)
+	High (\(\beta_T, \Delta^{(t)}\))	-0.0496	-0.2338	1.0× (Baseline)
+🟠 CVaR Filtering (\(\alpha = 0.2\)) (Proposed)
+	Minimal (\(\alpha \))	-0.1197	-0.2338	2.4× Better
+🟢 Rank-Based Weighting (Proposed)
+	None (Tuning-Free)	-0.1878	-0.2338	3.8× Better
 
-## 🛠️ Installation & Usage
+📊 Benchmark Results & Visual ComparisonExport to Sheets
 
-### 1. Clone the Repository
-```bash
+🔄 How the IWS-XY-QAOA Pipeline Works (Architecture Flow)
+
+Show Code
+Download diagram SVG
+
+🧪 Experimental Setup & Hyperparameters
+
+
+🚀 Quick Start (Reproduce in 3 Minutes)
+
+1. One-Click Cloud Execution: Launch the notebook directly in Google Colab using the "Open In Colab" badge at the top of this README.
+2. Clone & Run Locally:bash
 git clone https://github.com/75muskan/IWS-XY-QAOA-CVaR-Optimization.git
-```
+cd IWS-XY-QAOA-CVaR-Optimization
+pip install pennylane numpy pandas matplotlib jupyter
+jupyter notebook IWS-XY-QAOA-CVaR-Optimization.ipynb
+Use code with caution.
 
-### 2. Install Dependencies
-```bash
-pip install pennylane numpy pandas matplotlib
-```
+📂 Repository Contents
 
-### 3. Run the Experiment
-You can run the complete comparison script (`experiment.py`) or open the Jupyter/Colab notebook (`IWS_QAOA_Benchmark.ipynb`):
-```bash
-python experiment.py
-```
+• 📓 IWS-XY-QAOA-CVaR-Optimization.ipynb — Complete Google Colab / Jupyter notebook with quantum circuit definitions, baseline vs. proposed benchmarks, and plotting scripts.
+• 📄 Paper_Manuscript.pdf — 2-page IEEE conference-style manuscript (Zenodo DOI: 10.5281/zenodo.25651848).
+• 📈 Figure1_Comparison.png — High-resolution convergence comparison plot across IWS iterations.
 
-## 📂 Repository Structure
+📖 Citation
 
-```text
-IWS-XY-QAOA-CVaR-Optimization/
-├── experiment.py
-├── IWS_QAOA_Benchmark.ipynb
-└── README.md
-```
+If you use this code or benchmark in your research, please cite:
+bibtex
+@article{verma2026accelerating,
+  title={Accelerating Iterative Warm-Start XY-QAOA via CVaR and Rank-Based Probability Updates},
+  author={Verma, Muskan},
+  journal={Zenodo Preprint},
+  year={2026},
+  month={December},
+  doi={10.5281/zenodo.25651848},
+  url={https://doi.org/10.5281/zenodo.25651848}
+}
+Use code with caution.
 
-## 📚 References & Acknowledgment
+👩‍💻 Author & Contact
 
-- **Primary Reference:** D. Bucher, M. Janetschek, M. Poppel, J. Stein, C. Linnhoff-Popien, and S. Feld, "Constrained Quantum Optimization via Iterative Warm-Start XY-Mixers," `arXiv:2604.02083v2 [quant-ph]`, July 2026.
-- **CVaR Optimization:** P. K. Barkoutsos et al., "Improving Variational Quantum Optimization using CVaR," *Quantum*, vol. 4, p. 256, 2020.
-
-## 👩‍💻 Author
-
-**Muskan Verma**  
-B.Tech in Artificial Intelligence & Machine Learning  
-Indore Institute of Science and Technology, Indore, India  
-- 📧 Email: muskan.verma.v25@gmail.com
+Muskan Verma
+3rd-Year B.Tech in Artificial Intelligence & Machine Learning
+Indore Institute of Science and Technology (IIST), Indore, India
